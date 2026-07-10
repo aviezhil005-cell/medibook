@@ -64,7 +64,7 @@ export function SlotBookingClient({
               style={{
                 padding: '10px 18px',
                 borderRadius: 10,
-                border: active ? '1px solid rgba(14,165,233,0.5)' : '1px solid var(--slate-700)',
+                border: active ? '1px solid rgba(14,165,233,0.5)' : '1px solid #e2e8f0',
                 background: active ? 'rgba(14,165,233,0.15)' : 'transparent',
                 color: active ? 'var(--sky)' : 'var(--slate-400)',
                 fontSize: 13,
@@ -90,7 +90,7 @@ export function SlotBookingClient({
 
       {/* Time Slots */}
       <div className="glass" style={{ padding: 28, marginBottom: 28 }}>
-        <h3 style={{ color: 'var(--slate-400)', fontSize: 12, fontWeight: 700, letterSpacing: 1, marginBottom: 16 }}>
+        <h3 style={{ color: 'var(--sky-dark)', fontSize: 12, fontWeight: 700, letterSpacing: 1, marginBottom: 16 }}>
           AVAILABLE TIMES — {formatDate(selectedDate).toUpperCase()}
         </h3>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -103,7 +103,7 @@ export function SlotBookingClient({
                 style={{
                   padding: '10px 18px',
                   borderRadius: 8,
-                  border: active ? '1px solid var(--sky)' : '1px solid var(--slate-700)',
+                  border: active ? '1px solid var(--sky)' : '1px solid #e2e8f0',
                   background: active
                     ? 'linear-gradient(135deg, rgba(14,165,233,0.2), rgba(99,102,241,0.2))'
                     : 'var(--slate-900)',
@@ -125,11 +125,11 @@ export function SlotBookingClient({
       {/* Booking Panel */}
       {selectedSlot && (
         <div className="glass" style={{ padding: 32 }}>
-          <h3 style={{ color: 'white', fontWeight: 700, fontSize: 18, marginBottom: 20 }}>
+          <h3 style={{ color: 'var(--sky-dark)', fontWeight: 700, fontSize: 18, marginBottom: 20 }}>
             Confirm Appointment
           </h3>
           <div style={{
-            background: 'var(--slate-900)',
+            background: 'transparent',
             borderRadius: 12,
             padding: 20,
             marginBottom: 24,
@@ -138,21 +138,21 @@ export function SlotBookingClient({
             gap: 16,
           }}>
             <div>
-              <div style={{ fontSize: 11, color: 'var(--slate-500)', marginBottom: 4 }}>DOCTOR</div>
-              <div style={{ fontWeight: 600, color: 'white' }}>Dr. {doctorName}</div>
+              <div style={{ fontSize: 11, color: 'var(--sky-dark)', marginBottom: 4 }}>DOCTOR</div>
+              <div style={{ fontWeight: 600, color: 'var(--sky-dark)' }}>Dr. {doctorName}</div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: 'var(--slate-500)', marginBottom: 4 }}>DATE</div>
-              <div style={{ fontWeight: 600, color: 'white' }}>{formatDate(selectedDate)}</div>
+              <div style={{ fontSize: 11, color: 'var(--sky-dark)', marginBottom: 4 }}>DATE</div>
+              <div style={{ fontWeight: 600, color: 'var(--sky-dark)' }}>{formatDate(selectedDate)}</div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: 'var(--slate-500)', marginBottom: 4 }}>TIME</div>
+              <div style={{ fontSize: 11, color: 'var(--sky-dark)', marginBottom: 4 }}>TIME</div>
               <div style={{ fontWeight: 600, color: 'var(--sky)' }}>
                 {selectedSlot.startTime} – {selectedSlot.endTime}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: 'var(--slate-500)', marginBottom: 4 }}>STATUS</div>
+              <div style={{ fontSize: 11, color: 'var(--sky-dark)', marginBottom: 4 }}>STATUS</div>
               <div style={{ fontWeight: 600, color: 'var(--green)' }}>✓ Available</div>
             </div>
           </div>

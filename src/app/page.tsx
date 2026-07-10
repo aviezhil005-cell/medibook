@@ -88,7 +88,7 @@ export default async function HomePage() {
             fontWeight: 800,
             lineHeight: 1.1,
             letterSpacing: '-2px',
-            color: 'white',
+            color: 'var(--sky-dark)',
             marginBottom: 24,
           }}>
             Healthcare at Your{' '}
@@ -97,7 +97,7 @@ export default async function HomePage() {
 
           <p style={{
             fontSize: 'clamp(16px, 2vw, 20px)',
-            color: 'var(--slate-400)',
+            color: 'var(--sky-dark)',
             lineHeight: 1.7,
             maxWidth: 560,
             margin: '0 auto 40px',
@@ -134,23 +134,23 @@ export default async function HomePage() {
             { value: '<2min', label: 'Avg Booking Time' },
           ].map((s) => (
             <div key={s.label} style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 36, fontWeight: 800, color: 'white', letterSpacing: '-1px' }}>
+              <div style={{ fontSize: 36, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px' }}>
                 {s.value}
               </div>
-              <div style={{ fontSize: 13, color: 'var(--slate-500)', marginTop: 4 }}>{s.label}</div>
+              <div style={{ fontSize: 13, color: 'var(--sky-dark)', marginTop: 4 }}>{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── Specialties Grid ──────────────────────────────────────────────────── */}
-      <section className="section" style={{ background: 'var(--slate-900)' }}>
+      <section className="section" style={{ background: 'transparent' }}>
         <div className="page-container">
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
-            <h2 style={{ fontSize: 36, fontWeight: 800, color: 'white', letterSpacing: '-1px' }}>
+            <h2 style={{ fontSize: 36, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px' }}>
               Browse by <span className="gradient-text">Specialty</span>
             </h2>
-            <p style={{ color: 'var(--slate-400)', marginTop: 12, fontSize: 16 }}>
+            <p style={{ color: 'var(--sky-dark)', marginTop: 12, fontSize: 16 }}>
               Find the right specialist for your healthcare needs
             </p>
           </div>
@@ -173,8 +173,8 @@ export default async function HomePage() {
                   }}
                 >
                   <div style={{ fontSize: 36, marginBottom: 12 }}>{sp.icon}</div>
-                  <div style={{ fontWeight: 700, color: 'white', fontSize: 15 }}>{sp.name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--slate-500)', marginTop: 4 }}>{sp.desc}</div>
+                  <div style={{ fontWeight: 700, color: 'var(--sky-dark)', fontSize: 15 }}>{sp.name}</div>
+                  <div style={{ fontSize: 12, color: 'var(--sky-dark)', marginTop: 4 }}>{sp.desc}</div>
                 </div>
               </Link>
             ))}
@@ -186,7 +186,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="page-container">
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
-            <h2 style={{ fontSize: 36, fontWeight: 800, color: 'white', letterSpacing: '-1px' }}>
+            <h2 style={{ fontSize: 36, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px' }}>
               How <span className="gradient-text">MediBook</span> Works
             </h2>
           </div>
@@ -210,8 +210,8 @@ export default async function HomePage() {
                 <div style={{ fontSize: 11, color: 'var(--sky)', fontWeight: 700, letterSpacing: 1, marginBottom: 8 }}>
                   STEP {String(i + 1).padStart(2, '0')}
                 </div>
-                <h3 style={{ fontSize: 18, fontWeight: 700, color: 'white', marginBottom: 10 }}>{f.title}</h3>
-                <p style={{ color: 'var(--slate-400)', fontSize: 14, lineHeight: 1.7 }}>{f.desc}</p>
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--sky-dark)', marginBottom: 10 }}>{f.title}</h3>
+                <p style={{ color: 'var(--sky-dark)', fontSize: 14, lineHeight: 1.7 }}>{f.desc}</p>
               </div>
             ))}
           </div>
@@ -228,10 +228,10 @@ export default async function HomePage() {
             padding: 'clamp(40px, 6vw, 72px)',
             textAlign: 'center',
           }}>
-            <h2 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 800, color: 'white', letterSpacing: '-1px', marginBottom: 16 }}>
+            <h2 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px', marginBottom: 16 }}>
               Ready to book your appointment?
             </h2>
-            <p style={{ color: 'var(--slate-400)', fontSize: 17, marginBottom: 36 }}>
+            <p style={{ color: 'var(--sky-dark)', fontSize: 17, marginBottom: 36 }}>
               Join thousands of patients who&apos;ve switched to smarter healthcare.
             </p>
             <Link href="/register" className="btn-primary" style={{ fontSize: 16, padding: '15px 44px' }}>

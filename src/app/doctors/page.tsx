@@ -43,10 +43,10 @@ export default async function DoctorsPage({
       <div className="page-container">
         {/* Header */}
         <div style={{ marginBottom: 40 }}>
-          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'white', letterSpacing: '-1px', marginBottom: 8 }}>
+          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px', marginBottom: 8 }}>
             Find a <span className="gradient-text">Doctor</span>
           </h1>
-          <p style={{ color: 'var(--slate-400)', fontSize: 16 }}>
+          <p style={{ color: 'var(--sky-dark)', fontSize: 16 }}>
             {doctors.length} verified specialists available for booking
           </p>
         </div>
@@ -112,8 +112,8 @@ export default async function DoctorsPage({
         {doctors.length === 0 ? (
           <div className="glass" style={{ padding: 64, textAlign: 'center' }}>
             <div style={{ fontSize: 48, marginBottom: 16 }}>🔍</div>
-            <h3 style={{ color: 'white', fontSize: 20, marginBottom: 8 }}>No doctors found</h3>
-            <p style={{ color: 'var(--slate-400)' }}>Try adjusting your search or browse all specialties</p>
+            <h3 style={{ color: 'var(--sky-dark)', fontSize: 20, marginBottom: 8 }}>No doctors found</h3>
+            <p style={{ color: 'var(--sky-dark)' }}>Try adjusting your search or browse all specialties</p>
             <Link href="/doctors" className="btn-primary" style={{ marginTop: 24, display: 'inline-flex' }}>
               Browse All
             </Link>
@@ -176,7 +176,7 @@ function DoctorCard({ doctor }: {
           ) : '👨‍⚕️'}
         </div>
         <div>
-          <h3 style={{ color: 'white', fontWeight: 700, fontSize: 17, marginBottom: 4 }}>
+          <h3 style={{ color: 'var(--sky-dark)', fontWeight: 700, fontSize: 17, marginBottom: 4 }}>
             Dr. {doctor.name}
           </h3>
           <span className="badge badge-sky" style={{ fontSize: 11 }}>{doctor.specialty}</span>
@@ -186,7 +186,7 @@ function DoctorCard({ doctor }: {
       {/* Bio */}
       {doctor.bio && (
         <p style={{
-          color: 'var(--slate-400)',
+          color: 'var(--sky-dark)',
           fontSize: 13,
           lineHeight: 1.6,
           marginBottom: 20,
@@ -202,11 +202,11 @@ function DoctorCard({ doctor }: {
       {/* Meta */}
       <div style={{ display: 'flex', gap: 20, marginBottom: 20 }}>
         <div>
-          <div style={{ fontSize: 11, color: 'var(--slate-500)', marginBottom: 2 }}>EXPERIENCE</div>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'white' }}>{doctor.experience} yrs</div>
+          <div style={{ fontSize: 11, color: 'var(--sky-dark)', marginBottom: 2 }}>EXPERIENCE</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--sky-dark)' }}>{doctor.experience} yrs</div>
         </div>
         <div>
-          <div style={{ fontSize: 11, color: 'var(--slate-500)', marginBottom: 2 }}>RATING</div>
+          <div style={{ fontSize: 11, color: 'var(--sky-dark)', marginBottom: 2 }}>RATING</div>
           <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--amber)' }}>
             {'★'.repeat(stars)}{'☆'.repeat(5 - stars)} {doctor.rating.toFixed(1)}
           </div>

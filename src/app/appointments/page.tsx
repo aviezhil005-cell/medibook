@@ -28,10 +28,10 @@ export default async function AppointmentsPage() {
     <div style={{ minHeight: '100vh', padding: '40px 0 80px' }}>
       <div className="page-container">
         <div style={{ marginBottom: 40 }}>
-          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'white', letterSpacing: '-1px', marginBottom: 8 }}>
+          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px', marginBottom: 8 }}>
             My <span className="gradient-text">Appointments</span>
           </h1>
-          <p style={{ color: 'var(--slate-400)', fontSize: 16 }}>
+          <p style={{ color: 'var(--sky-dark)', fontSize: 16 }}>
             {upcoming.length} upcoming · {past.length} past
           </p>
         </div>
@@ -39,8 +39,8 @@ export default async function AppointmentsPage() {
         {appointments.length === 0 ? (
           <div className="glass" style={{ padding: 72, textAlign: 'center' }}>
             <div style={{ fontSize: 56, marginBottom: 16 }}>📅</div>
-            <h3 style={{ color: 'white', fontSize: 22, marginBottom: 12 }}>No appointments yet</h3>
-            <p style={{ color: 'var(--slate-400)', marginBottom: 32 }}>
+            <h3 style={{ color: 'var(--sky-dark)', fontSize: 22, marginBottom: 12 }}>No appointments yet</h3>
+            <p style={{ color: 'var(--sky-dark)', marginBottom: 32 }}>
               Book your first appointment with one of our specialists.
             </p>
             <a href="/doctors" className="btn-primary" style={{ display: 'inline-flex' }}>
@@ -67,7 +67,7 @@ export default async function AppointmentsPage() {
             {past.length > 0 && (
               <section>
                 <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--slate-300)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ color: 'var(--slate-600)' }}>●</span> Past & Cancelled
+                  <span style={{ color: 'var(--sky-dark)' }}>●</span> Past & Cancelled
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   {past.map((appt) => (
@@ -128,7 +128,7 @@ function AppointmentCard({
             👨‍⚕️
           </div>
           <div>
-            <h3 style={{ color: 'white', fontWeight: 700, fontSize: 17, marginBottom: 4 }}>
+            <h3 style={{ color: 'var(--sky-dark)', fontWeight: 700, fontSize: 17, marginBottom: 4 }}>
               Dr. {appointment.doctor.name}
             </h3>
             <span className="badge badge-sky" style={{ fontSize: 11, marginBottom: 12 }}>
@@ -136,18 +136,18 @@ function AppointmentCard({
             </span>
             <div style={{ display: 'flex', gap: 24, marginTop: 12, flexWrap: 'wrap' }}>
               <div>
-                <div style={{ fontSize: 11, color: 'var(--slate-500)' }}>DATE</div>
+                <div style={{ fontSize: 11, color: 'var(--sky-dark)' }}>DATE</div>
                 <div style={{ fontSize: 14, color: 'var(--slate-200)', fontWeight: 500 }}>{dateStr}</div>
               </div>
               <div>
-                <div style={{ fontSize: 11, color: 'var(--slate-500)' }}>TIME</div>
+                <div style={{ fontSize: 11, color: 'var(--sky-dark)' }}>TIME</div>
                 <div style={{ fontSize: 14, color: 'var(--sky)', fontWeight: 600 }}>
                   {appointment.slot.startTime} – {appointment.slot.endTime}
                 </div>
               </div>
             </div>
             {appointment.notes && (
-              <div style={{ marginTop: 12, fontSize: 13, color: 'var(--slate-400)', fontStyle: 'italic' }}>
+              <div style={{ marginTop: 12, fontSize: 13, color: 'var(--sky-dark)', fontStyle: 'italic' }}>
                 💬 {appointment.notes}
               </div>
             )}
@@ -157,7 +157,7 @@ function AppointmentCard({
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 12 }}>
           <span className={`badge ${status.className}`}>{status.label}</span>
           {appointment.reminderSent && (
-            <span style={{ fontSize: 11, color: 'var(--slate-500)' }}>🔔 Reminder sent</span>
+            <span style={{ fontSize: 11, color: 'var(--sky-dark)' }}>🔔 Reminder sent</span>
           )}
           {showCancel && (
             <form action={cancelAppointment.bind(null, appointment.id)}>

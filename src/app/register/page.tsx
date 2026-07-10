@@ -35,10 +35,10 @@ export default function RegisterPage() {
           }}>
             🏥
           </div>
-          <h1 style={{ fontSize: 28, fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>
+          <h1 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-0.5px' }}>
             Create your account
           </h1>
-          <p style={{ color: 'var(--slate-400)', marginTop: 8, fontSize: 15 }}>
+          <p style={{ color: 'var(--sky-dark)', marginTop: 8, fontSize: 15 }}>
             Start booking appointments in minutes
           </p>
         </div>
@@ -117,7 +117,7 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', color: 'var(--slate-500)', fontSize: 14, marginTop: 28 }}>
+        <p style={{ textAlign: 'center', color: 'var(--sky-dark)', fontSize: 14, marginTop: 28 }}>
           Already have an account?{' '}
           <Link href="/login" style={{ color: 'var(--sky)', fontWeight: 600, textDecoration: 'none' }}>
             Sign in

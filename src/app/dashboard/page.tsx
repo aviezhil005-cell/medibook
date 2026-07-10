@@ -21,8 +21,8 @@ export default async function DoctorDashboardPage() {
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div className="glass" style={{ padding: 48, textAlign: 'center', maxWidth: 400 }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>⚠️</div>
-          <h2 style={{ color: 'white', marginBottom: 8 }}>Doctor Profile Not Found</h2>
-          <p style={{ color: 'var(--slate-400)' }}>Please contact admin to link your doctor profile.</p>
+          <h2 style={{ color: 'var(--sky-dark)', marginBottom: 8 }}>Doctor Profile Not Found</h2>
+          <p style={{ color: 'var(--sky-dark)' }}>Please contact admin to link your doctor profile.</p>
         </div>
       </div>
     )
@@ -60,10 +60,10 @@ export default async function DoctorDashboardPage() {
     <div style={{ minHeight: '100vh', padding: '40px 0 80px' }}>
       <div className="page-container">
         <div style={{ marginBottom: 40 }}>
-          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'white', letterSpacing: '-1px', marginBottom: 8 }}>
+          <h1 style={{ fontSize: 36, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px', marginBottom: 8 }}>
             Dr. <span className="gradient-text">{doctor.name}</span>
           </h1>
-          <p style={{ color: 'var(--slate-400)' }}>{doctor.specialty} · Dashboard</p>
+          <p style={{ color: 'var(--sky-dark)' }}>{doctor.specialty} · Dashboard</p>
         </div>
 
         {/* Stats Row */}
@@ -77,19 +77,19 @@ export default async function DoctorDashboardPage() {
             <div key={stat.label} className="glass" style={{ padding: 24 }}>
               <div style={{ fontSize: 28, marginBottom: 8 }}>{stat.icon}</div>
               <div style={{ fontSize: 28, fontWeight: 800, color: stat.color, letterSpacing: '-1px' }}>{stat.value}</div>
-              <div style={{ fontSize: 12, color: 'var(--slate-500)', marginTop: 4 }}>{stat.label}</div>
+              <div style={{ fontSize: 12, color: 'var(--sky-dark)', marginTop: 4 }}>{stat.label}</div>
             </div>
           ))}
         </div>
 
         {/* Today's Appointments */}
         <section style={{ marginBottom: 48 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: 'white', marginBottom: 20 }}>
+          <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--sky-dark)', marginBottom: 20 }}>
             📋 Today&apos;s Schedule
           </h2>
           {todayAppts.length === 0 ? (
             <div className="glass" style={{ padding: 40, textAlign: 'center' }}>
-              <p style={{ color: 'var(--slate-400)' }}>No appointments scheduled for today.</p>
+              <p style={{ color: 'var(--sky-dark)' }}>No appointments scheduled for today.</p>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -104,14 +104,14 @@ export default async function DoctorDashboardPage() {
                       fontSize: 20,
                     }}>👤</div>
                     <div>
-                      <div style={{ fontWeight: 700, color: 'white' }}>{appt.patient.name}</div>
-                      <div style={{ fontSize: 12, color: 'var(--slate-400)' }}>{appt.patient.email}</div>
-                      {appt.notes && <div style={{ fontSize: 12, color: 'var(--slate-500)', marginTop: 4 }}>💬 {appt.notes}</div>}
+                      <div style={{ fontWeight: 700, color: 'var(--sky-dark)' }}>{appt.patient.name}</div>
+                      <div style={{ fontSize: 12, color: 'var(--sky-dark)' }}>{appt.patient.email}</div>
+                      {appt.notes && <div style={{ fontSize: 12, color: 'var(--sky-dark)', marginTop: 4 }}>💬 {appt.notes}</div>}
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontWeight: 700, color: 'var(--sky)', fontSize: 18 }}>{appt.slot.startTime}</div>
-                    <div style={{ fontSize: 12, color: 'var(--slate-400)' }}>– {appt.slot.endTime}</div>
+                    <div style={{ fontSize: 12, color: 'var(--sky-dark)' }}>– {appt.slot.endTime}</div>
                   </div>
                 </div>
               ))}
@@ -122,7 +122,7 @@ export default async function DoctorDashboardPage() {
         {/* Upcoming */}
         {upcomingAppts.length > 0 && (
           <section>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: 'white', marginBottom: 20 }}>
+            <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--sky-dark)', marginBottom: 20 }}>
               📆 Upcoming Appointments
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -130,8 +130,8 @@ export default async function DoctorDashboardPage() {
                 const dateStr = new Date(appt.slot.date).toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' })
                 return (
                   <div key={appt.id} className="glass" style={{ padding: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-                    <div style={{ fontWeight: 600, color: 'white' }}>{appt.patient.name}</div>
-                    <div style={{ fontSize: 13, color: 'var(--slate-400)' }}>{dateStr} · {appt.slot.startTime}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--sky-dark)' }}>{appt.patient.name}</div>
+                    <div style={{ fontSize: 13, color: 'var(--sky-dark)' }}>{dateStr} · {appt.slot.startTime}</div>
                     <span className="badge badge-green">Confirmed</span>
                   </div>
                 )

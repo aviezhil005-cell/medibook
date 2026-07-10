@@ -65,7 +65,7 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
 
           <div style={{ flex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 8 }}>
-              <h1 style={{ fontSize: 32, fontWeight: 800, color: 'white', letterSpacing: '-1px' }}>
+              <h1 style={{ fontSize: 32, fontWeight: 800, color: 'var(--sky-dark)', letterSpacing: '-1px' }}>
                 Dr. {doctor.name}
               </h1>
               <span className="badge badge-sky">{doctor.specialty}</span>
@@ -74,12 +74,12 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
             <div style={{ display: 'flex', gap: 32, marginBottom: 20, flexWrap: 'wrap' }}>
               <div>
                 <span style={{ color: 'var(--amber)', fontSize: 16 }}>{'★'.repeat(stars)}{'☆'.repeat(5 - stars)}</span>
-                <span style={{ color: 'var(--slate-400)', fontSize: 14, marginLeft: 6 }}>{doctor.rating.toFixed(1)} rating</span>
+                <span style={{ color: 'var(--sky-dark)', fontSize: 14, marginLeft: 6 }}>{doctor.rating.toFixed(1)} rating</span>
               </div>
-              <div style={{ color: 'var(--slate-400)', fontSize: 14 }}>
-                🎓 <strong style={{ color: 'white' }}>{doctor.experience}</strong> years experience
+              <div style={{ color: 'var(--sky-dark)', fontSize: 14 }}>
+                🎓 <strong style={{ color: 'var(--sky-dark)' }}>{doctor.experience}</strong> years experience
               </div>
-              <div style={{ color: 'var(--slate-400)', fontSize: 14 }}>
+              <div style={{ color: 'var(--sky-dark)', fontSize: 14 }}>
                 📅 <strong style={{ color: 'var(--green)' }}>{doctor.availability.length}</strong> slots available
               </div>
             </div>
@@ -93,15 +93,15 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
         </div>
 
         {/* Slot Booking */}
-        <h2 style={{ fontSize: 22, fontWeight: 700, color: 'white', marginBottom: 24 }}>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--sky-dark)', marginBottom: 24 }}>
           📅 Available Appointment Slots
         </h2>
 
         {Object.keys(slotsByDate).length === 0 ? (
           <div className="glass" style={{ padding: 48, textAlign: 'center' }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>😔</div>
-            <h3 style={{ color: 'white', marginBottom: 8 }}>No available slots</h3>
-            <p style={{ color: 'var(--slate-400)' }}>Check back later for new openings.</p>
+            <h3 style={{ color: 'var(--sky-dark)', marginBottom: 8 }}>No available slots</h3>
+            <p style={{ color: 'var(--sky-dark)' }}>Check back later for new openings.</p>
           </div>
         ) : (
           <SlotBookingClient

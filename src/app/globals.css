@@ -31,8 +31,8 @@ html {
 
 body {
   font-family: "Inter", system-ui, sans-serif;
-  background-color: var(--slate-950);
-  color: var(--slate-200);
+  background-color: #ffffff;
+  color: var(--sky-dark);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
@@ -47,17 +47,11 @@ body {
 
 /* ─── Glass Card ─────────────────────────────────────────────────────────────── */
 .glass {
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(51, 65, 85, 0.8);
-  border-radius: 16px;
+  background: transparent;
 }
 
 .glass-dark {
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(51, 65, 85, 0.6);
-  border-radius: 16px;
+  background: transparent;
 }
 
 /* ─── Buttons ────────────────────────────────────────────────────────────────── */
@@ -141,38 +135,31 @@ body {
 /* ─── Form Elements ──────────────────────────────────────────────────────────── */
 .input {
   width: 100%;
-  padding: 12px 16px;
-  background: var(--slate-900);
-  border: 1px solid var(--slate-700);
-  border-radius: 10px;
-  color: var(--slate-100);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--slate-900);
   font-size: 15px;
-  font-family: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  outline: none;
+  transition: all 0.2s;
 }
-
-.input::placeholder {
-  color: var(--slate-600);
-}
-
 .input:focus {
+  outline: none;
   border-color: var(--sky);
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
 }
-
-.input.error {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+.input::placeholder {
+  color: var(--slate-400);
 }
 
 .label {
   display: block;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--slate-400);
-  margin-bottom: 6px;
-  letter-spacing: 0.3px;
+  font-weight: 600;
+  color: var(--slate-600);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
 }
 
 .error-text {

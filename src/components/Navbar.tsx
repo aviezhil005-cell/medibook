@@ -54,7 +54,7 @@ export function Navbar({ session }: { session?: SessionUser }) {
           }}>
             🏥
           </div>
-          <span style={{ fontWeight: 800, fontSize: 20, color: 'white', letterSpacing: '-0.5px' }}>
+          <span style={{ fontWeight: 800, fontSize: 20, color: 'var(--sky-dark)', letterSpacing: '-0.5px' }}>
             Medi<span className="gradient-text">Book</span>
           </span>
         </Link>
@@ -97,7 +97,7 @@ export function Navbar({ session }: { session?: SessionUser }) {
                 background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
                 borderRadius: '50%',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: 'white', fontWeight: 700, fontSize: 14,
+                color: 'var(--sky-dark)', fontWeight: 700, fontSize: 14,
               }}>
                 {session.name.charAt(0).toUpperCase()}
               </div>
@@ -127,7 +127,7 @@ export function Navbar({ session }: { session?: SessionUser }) {
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            color: 'white',
+            color: 'var(--sky-dark)',
             fontSize: 22,
             padding: 8,
           }}
