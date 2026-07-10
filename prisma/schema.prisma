@@ -1,0 +1,86 @@
+// MediBook - Doctor Appointment Booking System
+// Prisma Schema v7
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum Role {
+  PATIENT
+  DOCTOR
+  ADMIN
+}
+
+enum AppointmentStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+// ─── Models ──────────────────────────────────────────────────────────────────
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(PATIENT)
+  appointments Appointment[] @relation("PatientAppointments")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@map("users")
+}
+
+model Doctor {
+  id           String         @id @default(cuid())
+  name         String
+  specialty    String
+  bio          String?
+  imageUrl     String?
+  experience   Int            @default(0) // years
+  rating       Float          @default(4.5)
+  availability Availability[]
+  appointments Appointment[]
+  createdAt    DateTime       @default(now())
+
+  @@map("doctors")
+}
+
+model Availability {
+  id        String      @id @default(cuid())
+  doctorId  String
+  doctor    Doctor      @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  date      DateTime    @db.Date
+  startTime String      // "09:00"
+  endTime   String      // "09:30"
+  isBooked  Boolean     @default(false)
+  appointment Appointment?
+
+  @@unique([doctorId, date, startTime])
+  @@map("availability")
+}
+
+model Appointment {
+  id             String            @id @default(cuid())
+  patientId      String
+  patient        User              @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId       String
+  doctor         Doctor            @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  slotId         String            @unique
+  slot           Availability      @relation(fields: [slotId], references: [id])
+  notes          String?
+  status         AppointmentStatus @default(CONFIRMED)
+  reminderSent   Boolean           @default(false)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@map("appointments")
+}
