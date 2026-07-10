@@ -68,6 +68,16 @@ MediBook is a modern, responsive doctor appointment booking platform built with 
    ```
    Navigate to `http://localhost:3000` to view the application!
 
+## ☁️ Deployment
+
+If you are deploying this application to a hosting platform like **Vercel**, ensure you configure the following **Environment Variables** in your deployment settings before building:
+
+- `DATABASE_URL`
+- `SESSION_SECRET`
+- `NEXT_PUBLIC_APP_URL`
+
+**If these variables are not set in your Vercel Dashboard, the build will fail with a `SESSION_SECRET is not set` error during page pre-rendering.**
+
 ## 🧪 Test Accounts
 
 If you ran the `npm run seed` command, you can use the following default credentials to explore the different dashboards:
